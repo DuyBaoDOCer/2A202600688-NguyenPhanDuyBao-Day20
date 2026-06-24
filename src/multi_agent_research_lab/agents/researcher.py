@@ -7,6 +7,7 @@ import logging
 from multi_agent_research_lab.agents.base import BaseAgent
 from multi_agent_research_lab.core.schemas import AgentName, AgentResult
 from multi_agent_research_lab.core.state import ResearchState
+from multi_agent_research_lab.observability.tracing import traceable
 from multi_agent_research_lab.services.llm_client import LLMClient
 from multi_agent_research_lab.services.search_client import SearchClient
 
@@ -39,6 +40,7 @@ class ResearcherAgent(BaseAgent):
         self._llm = llm_client
         self._search = search_client
 
+    @traceable(name="researcher_run", run_type="chain")
     def run(self, state: ResearchState) -> ResearchState:
         """Populate ``state.sources`` and ``state.research_notes``.
 

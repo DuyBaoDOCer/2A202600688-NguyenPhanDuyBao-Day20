@@ -7,6 +7,7 @@ import logging
 from multi_agent_research_lab.agents.base import BaseAgent
 from multi_agent_research_lab.core.schemas import AgentName, AgentResult
 from multi_agent_research_lab.core.state import ResearchState
+from multi_agent_research_lab.observability.tracing import traceable
 from multi_agent_research_lab.services.llm_client import LLMClient
 
 logger = logging.getLogger(__name__)
@@ -33,6 +34,7 @@ class WriterAgent(BaseAgent):
     def __init__(self, llm_client: LLMClient) -> None:
         self._llm = llm_client
 
+    @traceable(name="writer_run", run_type="chain")
     def run(self, state: ResearchState) -> ResearchState:
         """Populate ``state.final_answer``.
 

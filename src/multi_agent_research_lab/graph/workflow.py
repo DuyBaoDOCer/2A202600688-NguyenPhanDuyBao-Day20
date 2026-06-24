@@ -19,6 +19,7 @@ from multi_agent_research_lab.agents.researcher import ResearcherAgent
 from multi_agent_research_lab.agents.supervisor import SupervisorAgent
 from multi_agent_research_lab.agents.writer import WriterAgent
 from multi_agent_research_lab.core.state import ResearchState
+from multi_agent_research_lab.observability.tracing import traceable
 from multi_agent_research_lab.services import build_llm_client, build_search_client
 
 logger = logging.getLogger(__name__)
@@ -118,6 +119,7 @@ class MultiAgentWorkflow:
 
         return graph.compile()
 
+    @traceable(name="workflow_run", run_type="chain")
     def run(self, state: ResearchState) -> ResearchState:
         """Compile and execute the graph, return final ResearchState.
 

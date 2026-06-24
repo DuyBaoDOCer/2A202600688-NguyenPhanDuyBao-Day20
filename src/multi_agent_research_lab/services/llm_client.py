@@ -17,6 +17,7 @@ from tenacity import (
 )
 
 from multi_agent_research_lab.core.errors import AgentExecutionError
+from multi_agent_research_lab.observability.tracing import traceable
 
 logger = logging.getLogger(__name__)
 
@@ -77,6 +78,7 @@ class LLMClient:
             content=content, input_tokens=in_tok, output_tokens=out_tok, cost_usd=cost
         )
 
+    @traceable(name="llm_complete", run_type="llm")
     def complete(self, system_prompt: str, user_prompt: str) -> LLMResponse:
         """Return a model completion with retry and token tracking.
 

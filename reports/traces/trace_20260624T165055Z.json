@@ -1,0 +1,70 @@
+[
+  {
+    "name": "supervisor_route",
+    "started_at": "2026-06-24T16:50:34.068668+00:00",
+    "attributes": {
+      "next": "researcher",
+      "reason": "no research notes yet"
+    },
+    "duration_seconds": 0.0005050000036135316
+  },
+  {
+    "name": "researcher_run",
+    "started_at": "2026-06-24T16:50:34.068668+00:00",
+    "attributes": {
+      "query": "Research GraphRAG state-of-the-art and write a 500-word summary",
+      "sources_count": 5,
+      "notes_length": 3981,
+      "cost_usd": 0.000883
+    },
+    "duration_seconds": 6.168332900007954
+  },
+  {
+    "name": "supervisor_route",
+    "started_at": "2026-06-24T16:50:40.241191+00:00",
+    "attributes": {
+      "next": "analyst",
+      "reason": "LLM decided (197 tokens)"
+    },
+    "duration_seconds": 0.6111648000078276
+  },
+  {
+    "name": "analyst_run",
+    "started_at": "2026-06-24T16:50:40.859647+00:00",
+    "attributes": {
+      "notes_length": 3981,
+      "analysis_length": 3324,
+      "cost_usd": 0.0006124
+    },
+    "duration_seconds": 4.633009999990463
+  },
+  {
+    "name": "supervisor_route",
+    "started_at": "2026-06-24T16:50:45.499733+00:00",
+    "attributes": {
+      "next": "writer",
+      "reason": "LLM decided (201 tokens)"
+    },
+    "duration_seconds": 0.646828099997947
+  },
+  {
+    "name": "writer_run",
+    "started_at": "2026-06-24T16:50:46.161069+00:00",
+    "attributes": {
+      "query": "Research GraphRAG state-of-the-art and write a 500-word summary",
+      "answer_length": 6691,
+      "word_count": 753,
+      "cost_usd": 0.0012374
+    },
+    "duration_seconds": 9.193352300004335
+  },
+  {
+    "name": "supervisor_route",
+    "started_at": "2026-06-24T16:50:55.358913+00:00",
+    "attributes": {
+      "next": "done",
+      "reason": "final answer exists"
+    },
+    "duration_seconds": 0.00022289998014457524
+  }
+]
