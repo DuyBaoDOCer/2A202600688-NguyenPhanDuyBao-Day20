@@ -8,15 +8,15 @@
 
 | Run | Latency (s) | Cost (USD) | Quality (0-10) | Notes |
 |---|---:|---:|---:|---|
-| single-agent-baseline | 12.46 | N/A | 8.0 | words=500, errors=0 |
-| multi-agent-workflow | 23.42 | $0.0026 | 9.2 | words=598, errors=0 |
+| single-agent-baseline | 7.87 | N/A | 6.0 | words=495, errors=0 |
+| multi-agent-workflow | 21.81 | $0.0027 | 8.4 | words=753, errors=0 |
 
 ---
 
 ## Analysis
 
-- **Latency:** Multi-agent is 10.96s (88%) slower than baseline.
-- **Quality:** multi-agent wins by 1.2 points (baseline=8.0, multi=9.2).
+- **Latency:** Multi-agent is 13.93s (177%) slower than baseline.
+- **Quality:** multi-agent wins by 2.4 points (baseline=6.0, multi=8.4).
 
 ### Verdict
 

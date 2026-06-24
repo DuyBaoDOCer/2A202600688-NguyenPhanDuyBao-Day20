@@ -143,7 +143,7 @@ Các phần học viên cần tự làm:
 Học viên nộp:
 
 1. GitHub repo cá nhân.
-2. Screenshot trace hoặc link trace.
+2. Screenshot trace hoặc link trace: https://smith.langchain.com/public/b5607e79-78d8-4e6f-bfea-2fcf62b98895/r
 3. `reports/benchmark_report.md` so sánh single vs multi-agent.
 4. Một đoạn giải thích failure mode và cách fix.
 
