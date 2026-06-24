@@ -26,6 +26,25 @@ logger = logging.getLogger(__name__)
 # Module-level in-memory span accumulator for the current run
 _span_log: list[dict[str, Any]] = []
 
+try:
+    from langsmith import traceable as _langsmith_traceable
+except Exception:  # pragma: no cover - LangSmith is optional at runtime.
+    def traceable(*args: Any, **kwargs: Any) -> Any:
+        """Fallback decorator when LangSmith is not installed.
+
+        Keeps the app runnable in environments that do not install the optional
+        tracing extra.
+        """
+
+        if args and callable(args[0]) and len(args) == 1 and not kwargs:
+            return args[0]
+
+        def _decorator(func: Any) -> Any:
+            return func
+
+        return _decorator
+else:
+    traceable = _langsmith_traceable
 
 def setup_langsmith_tracing() -> bool:
     """Enable LangSmith tracing if the API key is configured.
@@ -33,6 +52,8 @@ def setup_langsmith_tracing() -> bool:
     Returns True if LangSmith was activated, False otherwise.
     Sets environment variables that LangChain/LangGraph check at import time.
     """
+    from dotenv import load_dotenv
+    load_dotenv()
     api_key = os.getenv("LANGSMITH_API_KEY") or ""
     project = os.getenv("LANGSMITH_PROJECT", "multi-agent-research-lab")
     if not api_key:
